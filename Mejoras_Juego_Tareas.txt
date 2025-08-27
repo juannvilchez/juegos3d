@@ -1,0 +1,6 @@
+- Mejorar diseño y visuales, apegarnos a los colores de la marca (Verde y negro)
+- Cambiar el "rubik" por el tangram
+- Agregar manual de ejemplo a los juegos
+- Agregar pantalla para configuración y conectarla al botón del inicio
+- Mejorar el inicio
+- Agregar sonidos
