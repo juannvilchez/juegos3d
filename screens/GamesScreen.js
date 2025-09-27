@@ -1,79 +1,257 @@
 // GamesScreen.js
-import React from 'react';
-import { View, TouchableOpacity, StyleSheet, Text } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, Text, StyleSheet, TouchableOpacity, FlatList, Image, Modal, ImageBackground } from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome';
+import { ScrollView } from 'react-native';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+const filters = ["Todos", "Memoria", "Atención", "Razonamiento"];
 
 const games = [
-  { name: 'NinePuzzle', icon: 'puzzle-piece', label: '9 Piezas', color: '#6C5CE7' },
-  { name: 'Tangram',    icon: 'th-large',     label: 'Rubik',   color: '#00B894' },
-  { name: 'Tetris',     icon: 'car',          label: 'Cars',    color: '#0984E3' },
-  { name: 'Torres',     icon: 'sort-amount-asc', label: 'Juego de Clasificación', color: '#FDCB6E' },
+  { name: 'NinePuzzle', icon: 'puzzle-piece', label: '9 Piezas', category: 'Memoria', color: '#6C5CE7' },
+  { name: 'Tangram', icon: 'th-large', label: 'Rubik', category: 'Razonamiento', color: '#00B894' },
+  { name: 'Tetris', icon: 'car', label: 'Cars', category: 'Atención', color: '#0984E3' },
+  { name: 'Torres', icon: 'sort-amount-asc', label: 'Juego de Clasificación', category: 'Memoria', color: '#FDCB6E' },
 ];
 
 export default function GamesScreen({ navigation }) {
+  const [selectedFilter, setSelectedFilter] = useState("Todos");
+  const [showWelcomeMenu, setShowWelcomeMenu] = useState(false);
+  const showWelcome = () => setShowWelcomeMenu(true);
+
+  const today = new Date().toLocaleDateString("es-AR", {day: "numeric", month: "long", year: "numeric" });
+
+  const filteredGames = selectedFilter === "Todos"
+    ? games
+    : games.filter(game => game.category === selectedFilter);
+
+  useEffect(() => {
+    const checkFirstTime = async () => {
+      try {
+        const hasSeenWelcome = await AsyncStorage.getItem("hasSeenWelcome");
+        if (!hasSeenWelcome) {
+          setShowWelcomeMenu(true);
+          await AsyncStorage.setItem("hasSeenWelcome", "true");
+        }
+      } catch (error) {
+        console.error("Error leyendo AsyncStorage:", error);
+      }
+    };
+
+    checkFirstTime();
+  }, []);
+  
   return (
     <View style={styles.container}>
-      <Text style={styles.header}>Juegos de memoria</Text>
-      <View style={styles.grid}>
-        {games.map(game => (
+      <ImageBackground 
+        source={require('../assets/backgroundMain.png')} 
+        style={styles.header}
+      >
+        <View style={styles.headerText}>
+          <Text style={styles.date}>{today}</Text>
+          <Text style={styles.greeting}>Hola, Kevin</Text>
+        </View>
+        <Image source={require('../assets/logo.png')} style={styles.logo} />
+      </ImageBackground>
+
+      <ScrollView 
+        horizontal 
+        showsHorizontalScrollIndicator={false} 
+        contentContainerStyle={styles.filtersScroll}
+      >
+        {filters.map(f => (
           <TouchableOpacity
-            key={game.name}
-            style={styles.button}
-            onPress={() => navigation.navigate(game.name)}
+            key={f}
+            style={[styles.filterBtn, selectedFilter === f && styles.filterBtnActive]}
+            onPress={() => setSelectedFilter(f)}
           >
-            <Icon name={game.icon} size={72} color={game.color} />
-            <Text style={styles.label} numberOfLines={2}>{game.label}</Text>
+            <Text style={[styles.filterText, selectedFilter === f && styles.filterTextActive]}>
+              {f}
+            </Text>
           </TouchableOpacity>
         ))}
-      </View>
+      </ScrollView>
+
+      <FlatList
+        data={filteredGames}
+        keyExtractor={(item) => item.name}
+        renderItem={({ item }) => (
+          <TouchableOpacity
+            style={styles.card}
+            onPress={() => navigation.navigate(item.name)}
+          >
+            <View style={[styles.iconWrapper, { backgroundColor: item.color + '20' }]}>
+              <Icon name={item.icon} size={36} color={item.color} />
+            </View>
+            <View style={styles.cardContent}>
+              <Text style={styles.cardTitle}>{item.label}</Text>
+            </View>
+          <Icon name="angle-right" size={25} color="#cebfbfff" />
+          </TouchableOpacity>
+        )}
+        contentContainerStyle={{ paddingBottom: 20 }}
+      />
+
+      
+      <Modal
+        visible={showWelcomeMenu}
+        animationType="fade"
+        transparent
+        onRequestClose={() => setShowHelpModal(false)}
+      >
+      <View style={styles.modalOverlay}>
+          <View style={styles.helpModal}>
+            <Image source={require('../assets/cabezamodalimagen.png')} style={styles.logoModal} />
+            <Text style={styles.helpTitle}>Bienvenido a</Text>
+            <Text style={styles.helpTitle}>Accesibilidad 3D</Text>
+
+            <Text style={styles.helpText}>
+            Tu bienestar mental es importante, y estamos aqui para ayudarte a fortalecer tu mente de una manera divertida y efectiva. Nuestra colección de juegos cognitivos ha sido diseñada para mejorar tu memoria, concentración y agilidad mental mientras te brindamos un momento de relajación y disfrute
+            </Text>
+
+            <Text style={styles.helpText2}>Comienza tu primera sesión y descubre todo lo que puedes lograr.</Text>
+
+            <TouchableOpacity
+              style={styles.startButton}
+              onPress={() => setShowWelcomeMenu(false)}
+            >
+              <Text style={styles.startButtonText}>Comenzar</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#F5F6FA',
-    paddingHorizontal: 16,
-    paddingTop: 32,
-  },
+  container: { backgroundColor: "#F5F6FA" },
+
+  // HEADER
   header: {
-    fontSize: 26,
-    fontWeight: 'bold',
-    color: '#2d3436',
-    textAlign: 'center',
-    marginBottom: 24,
-    fontFamily: 'Poppins-Bold',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
+    backgroundColor: "#366b25",
+    padding: 30,
+    height: 150
   },
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+  headerText: { flex: 1, marginTop: 40 },
+  greeting: { fontSize: 22, fontWeight: "bold", color: "#ffffffff" },
+  date: { fontSize: 13, color: "#dfe6e9", marginTop: 4 },
+  logo: { width: 50, height: 50, resizeMode: "contain", marginTop: 40 },
+
+  // FILTROS
+  filters: {
+    flexDirection: "row",
+    justifyContent: "space-around",
+    marginVertical: 30,
   },
-  button: {
-    width: '48%',
-    aspectRatio: 1,
-    marginVertical: 12,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 14,
-    alignItems: 'center',
-    justifyContent: 'center',
+  filterBtn: {
+    paddingVertical: 6,    
+    paddingHorizontal: 14,
+    backgroundColor: "#ffffffff",
+    borderRadius: 20,
     borderWidth: 1,
-    borderColor: '#E0E0E0',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.1,
-    shadowRadius: 3,
+    borderColor: "#ddd",
+    marginRight: 10,
+  },
+  filterBtnActive: {
+    backgroundColor: "#366b25",
+    borderColor: "#244619ff",
+  },
+  filterText: { fontSize: 14, color: "#333" },
+  filterTextActive: { color: "#fff", fontWeight: "bold" },
+  filtersScroll: {
+    paddingHorizontal: 16,
+    alignItems: 'center',
+    paddingVertical: 25
+  },
+
+  // TARJETAS DE JUEGOS
+  card: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#fff",
+    marginHorizontal: 16,
+    marginVertical: 8,
+    padding: 14,
+    borderRadius: 12,
+    shadowColor: "#d8c9c9ff",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.08,
+    shadowRadius: 4,
     elevation: 2,
   },
-  label: {
-    marginTop: 10,
-    fontSize: 18,
-    fontFamily: 'Poppins-Bold',
-    color: '#000000',
-    letterSpacing: 0.5,
-    textAlign: 'center',
-    paddingHorizontal: 8,
+  iconWrapper: {
+    width: 60,
+    height: 60,
+    borderRadius: 12,
+    justifyContent: "center",
+    alignItems: "center",
+    marginRight: 14,
+  },
+  cardContent: { flex: 1 },
+  cardTitle: { fontSize: 16, fontWeight: "400", color: "#000000ff" },
+
+  // MODAL BIENVENIDA
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.4)',
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+  },
+  logoModal: { width: 80, height: 80, resizeMode: "contain", marginTop: 10, marginBottom: 25 },
+  helpModal: {
+    width: '100%',
+    height: '82%',
+    backgroundColor: '#fff',
+    marginBottom: 0,
+    padding: 30,
+    paddingTop: 30,
+    paddingBottom: 40,
+    borderTopLeftRadius: 16,
+    borderTopRightRadius: 16,
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 20,
+  },
+  helpTitle: {
+    fontSize: 32,
+    fontWeight: '800',
+    textAlign: 'flex-start',
+  },
+  helpText: {
+    fontSize: 16,
+    textAlign: 'flex-start',
+    color: '#696363',
+    lineHeight: 22,
+    marginBottom: 25,
+    marginTop: 25,
+    fontWeight: '300',
+  },
+  helpText2: {
+    fontSize: 16,
+    textAlign: 'flex-start',
+    color: '#696363',
+    lineHeight: 22,
+    fontWeight: '300',
+  },
+  startButton: {
+    backgroundColor: '#366b25',
+    paddingVertical: 15,
+    borderRadius: 8,
+    alignItems: 'center',
+    marginTop: 30
+  },
+  startButtonText: {
+    color: '#fff',
+    fontWeight: '500',
+    fontSize: 16,
   },
 });

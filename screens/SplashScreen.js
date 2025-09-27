@@ -1,6 +1,13 @@
 import React, { useEffect, useRef } from 'react';
-import { StyleSheet, ActivityIndicator, Animated, Dimensions, Text } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
+import { 
+  StyleSheet, 
+  ActivityIndicator, 
+  Animated, 
+  Dimensions, 
+  Text, 
+  View,
+  ImageBackground 
+} from 'react-native';
 
 const { width } = Dimensions.get('window');
 
@@ -26,7 +33,7 @@ export default function SplashScreen({ navigation }) {
       Animated.spring(scale, {
         toValue: 1,
         useNativeDriver: true,
-        friction: 5,
+        friction: 6,
       }),
     ]).start();
 
@@ -38,45 +45,55 @@ export default function SplashScreen({ navigation }) {
   }, [logoOpacity, textOpacity, scale, navigation]);
 
   return (
-    <LinearGradient
-      colors={['#4c669f', '#3b5998', '#192f6a']}
-      style={styles.container}
+    <ImageBackground
+      source={require('../assets/fondo.png')}
+      style={styles.background}
+      resizeMode="cover"
     >
-      <Animated.Image
-        source={require('../assets/logo.png')}
-        style={[
-          styles.logo,
-          { opacity: logoOpacity, transform: [{ scale }] }
-        ]}
-        resizeMode="contain"
-      />
-      <Animated.Text style={[styles.subtitle, { opacity: textOpacity }]}>
-        La App de Juegos Cognitivos
-      </Animated.Text>
-      <ActivityIndicator size="large" color="#fff" style={styles.indicator} />
-    </LinearGradient>
+      <View style={styles.overlay}>
+        <Animated.Image
+          source={require('../assets/logo.png')}
+          style={[
+            styles.logo,
+            { opacity: logoOpacity, transform: [{ scale }] }
+          ]}
+          resizeMode="contain"
+        />
+        <Animated.Text style={[styles.subtitle, { opacity: textOpacity }]}>
+          Entrena tu mente de manera divertida
+        </Animated.Text>
+        <ActivityIndicator size="large" color="#fff" style={styles.indicator} />
+      </View>
+    </ImageBackground>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  background: {
     flex: 1,
+    width: '100%',
+    height: '100%',
+  },
+  overlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.4)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   logo: {
-    width: width * 0.5,
-    height: width * 0.5,
-    marginBottom: 20,
+    width: width * 0.55,
+    height: width * 0.55,
+    marginBottom: 5,
   },
   subtitle: {
-    fontSize: 22,
-    fontWeight: 'bold',
-    color: '#fff',
+    fontSize: 18,
+    fontWeight: '400',
+    color: '#f5f5f5',
     textAlign: 'center',
-    marginBottom: 20,
+    marginBottom: 15,
+    letterSpacing: 0.5,
   },
   indicator: {
-    marginTop: 20,
+    marginTop: 30,
   },
 });

@@ -8,6 +8,7 @@ import TangramScreen from './screens/TangramScreen';
 import NinePuzzleScreen from './screens/NinePuzzleScreen';
 import TetrisScreen from './screens/TetrisScreen';
 import TorresScreen from './screens/TorresScreen';
+import ConfigurationScreen from './screens/ConfigurationScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -20,6 +21,7 @@ export default function App() {
       >
         <Stack.Screen name="Splash" component={SplashScreen} />
         <Stack.Screen name="Welcome" component={WelcomeScreen} />
+        <Stack.Screen name="Configuration" component={ConfigurationScreen} />
         <Stack.Screen name="Games" component={GamesScreen} />
         <Stack.Screen name="Tangram" component={TangramScreen} />
         <Stack.Screen name="NinePuzzle" component={NinePuzzleScreen} />
