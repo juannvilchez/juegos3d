@@ -1,0 +1,79 @@
+Manual de uso – Juegos: Tangram, Cubo Tetris y CARS
+=======================================================
+
+1) Tangram
+-----------
+🎯 Objetivo
+Formar distintas figuras usando las 7 piezas (“tans”) para estimular percepción espacial, creatividad, coordinación y lógica.
+
+🧩 Componentes
+- 2 triángulos grandes
+- 1 triángulo mediano
+- 2 triángulos pequeños
+- 1 cuadrado
+- 1 paralelogramo
+
+📝 Instrucciones
+1. Colocá todas las piezas sobre una superficie plana.
+2. Elegí una figura (modelo impreso, silueta o inventada).
+3. Usá **todas** las piezas sin superponerlas hasta completar la figura.
+4. Repetí con nuevas figuras, aumentando la dificultad.
+
+🎲 Variantes
+- ⏱ Contra reloj: armá la figura en el menor tiempo posible.
+- 👥 En equipo: un jugador da indicaciones y otro arma.
+
+👶 Público recomendado (breve)
+Niños en edad escolar, adultos y mayores, y en rehabilitación cognitiva/motriz.
+
+
+2) Cubo Tetris
+---------------
+🎯 Objetivo
+Armar un cubo tridimensional utilizando piezas tipo Tetris; ejercita percepción espacial, planificación y motricidad fina.
+
+🧩 Componentes
+- Piezas 3D inspiradas en Tetris.
+- Base o esqueleto cúbico (según diseño).
+
+📝 Instrucciones
+1. Colocá todas las piezas sobre una superficie plana o junto a la base.
+2. Empezá a encajar las piezas cuidando orientación y ajuste.
+3. Utilizá todas las piezas necesarias para completar el cubo **sin dejar espacios vacíos**.
+4. Si una pieza no encaja, rotala y probá otra posición hasta que se ajuste.
+5. Una vez armado, desarmá y repetí el desafío para mejorar tiempos o variar estrategias.
+
+🎲 Variantes
+- ⏱ Contra reloj.
+- 👥 Trabajo en equipo: un participante guía, el otro arma.
+- 🧩 Desarme guiado: comenzar armado y desarmar por completo.
+- 👀 Juego táctil: intentar armar con los ojos cerrados (supervisión requerida).
+
+👶 Público recomendado (breve)
+Escolares, adultos y mayores; útil en contextos terapéuticos y educativos.
+
+
+3) CARS (armado de figura temática de autos)
+--------------------------------------------
+🎯 Objetivo
+Ensamblar una figura con temática de autos usando piezas impresas en 3D para desarrollar coordinación, lógica espacial y funciones cognitivas básicas.
+
+🧩 Componentes
+- Piezas impresas en 3D que forman la figura.
+- Base o soporte (si el diseño lo incluye).
+
+📝 Instrucciones
+1. Colocá todas las piezas sobre una superficie plana y estable.
+2. Observá formas y orientaciones; encastrá con cuidado.
+3. Armá la figura pieza por pieza, evitando espacios o holguras.
+4. Si alguna pieza no encaja, rotala o reubicála hasta lograr el ajuste.
+5. Al finalizar, desarmá y repetí para practicar o cronometrar el armado.
+
+🎲 Variantes
+- ⏱ Contra reloj.
+- 👥 Trabajo en equipo (guía + ejecutor).
+- 🧠 Diseños originales: crear nuevas combinaciones y formas.
+
+👶 Público recomendado (breve)
+Niños en edad escolar, personas adultas y mayores; útil para estimulación cognitiva y motricidad fina.
+
